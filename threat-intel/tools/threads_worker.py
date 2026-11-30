@@ -22,7 +22,8 @@ TOKEN_PATH = Path.home() / '.config/1dotq/threads-token'
 def api_request(token, method, path, fields=None):
     data = urlencode(fields or {}).encode('utf-8') if method == 'POST' else None
     req = Request(API + path, data=data, method=method,
-                  headers={'Authorization': 'Bearer ' + token})
+                  headers={})
+    req.add_unredirected_header('Authorization', 'Bearer ' + token)
     try:
         with urlopen(req, timeout=30) as response:
             result = json.load(response)
